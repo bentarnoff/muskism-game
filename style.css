@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #000;
+    color: #0f0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #000;
+    border: 3px solid #0ff;
+    box-shadow: 0 0 20px #0ff, inset 0 0 20px rgba(0, 255, 255, 0.1);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px #0ff, inset 0 0 20px rgba(0, 255, 255, 0.1); }
+    50% { box-shadow: 0 0 30px #0ff, inset 0 0 30px rgba(0, 255, 255, 0.2); }
+}
+
+.game-header h1 {
+    font-size: 3em;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #0f0;
+    font-style: italic;
+    margin-top: 10px;
+    font-size: 1.1em;
+    text-shadow: 0 0 5px #0f0;
+}
+
+.game-wrapper {
+    display: grid;
+    grid-template-columns: 200px 800px 200px;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Stats Panel */
+.stats-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat {
+    background: #000;
+    border: 2px solid #0ff;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 0 10px #0ff;
+}
+
+.stat-label {
+    color: #0ff;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px #0ff;
+}
+
+.stat-value {
+    color: #fff;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 0 0 10px #fff;
+}
+
+/* Canvas */
+#gameCanvas {
+    border: 3px solid #0ff;
+    background: #000;
+    display: block;
+    box-shadow: 0 0 20px #0ff, inset 0 0 100px rgba(0, 255, 255, 0.05);
+}
+
+/* Info Panel */
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-panel h3 {
+    color: #0ff;
+    font-size: 1em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px #0ff;
+    border-bottom: 2px solid #0ff;
+    padding-bottom: 5px;
+}
+
+.control-info {
+    background: #000;
+    border: 2px solid #0f0;
+    padding: 15px;
+    font-size: 0.9em;
+    color: #0f0;
+    box-shadow: 0 0 10px #0f0;
+}
+
+.control-info div {
+    margin: 5px 0;
+}
+
+.mission-info {
+    background: #000;
+    border: 2px solid #f0f;
+    padding: 15px;
+    font-size: 0.9em;
+    box-shadow: 0 0 10px #f0f;
+}
+
+.mission-item {
+    margin: 8px 0;
+    padding: 5px;
+}
+
+.mission-item.good {
+    color: #0f0;
+    text-shadow: 0 0 5px #0f0;
+}
+
+.mission-item.bad {
+    color: #f00;
+    text-shadow: 0 0 5px #f00;
+}
+
+.message-box {
+    background: #000;
+    border: 2px solid #ff0;
+    padding: 15px;
+    text-align: center;
+    color: #ff0;
+    font-size: 1.1em;
+    font-weight: bold;
+    box-shadow: 0 0 10px #ff0;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Instructions */
+.instructions {
+    margin-top: 20px;
+    padding: 20px;
+    background: #000;
+    border: 2px solid #0ff;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.instructions p {
+    color: #fff;
+    margin: 10px 0;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.instructions strong {
+    color: #0ff;
+    text-shadow: 0 0 5px #0ff;
+}
+
+/* Responsive Design */
+@media (max-width: 1300px) {
+    .game-wrapper {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stats-panel {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .info-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .info-panel > div {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-header h1 {
+        font-size: 2em;
+    }
+
+    .stats-panel {
+        flex-direction: column;
+    }
+
+    .info-panel {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muskism: Reality Escape</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>MUSKISM: REALITY ESCAPE</h1>
+            <div class="subtitle">Chase hype. Dodge reality. Maintain the bubble.</div>
+        </header>
+
+        <div class="game-wrapper">
+            <div class="stats-panel">
+                <div class="stat">
+                    <div class="stat-label">SCORE</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">HYPE</div>
+                    <div class="stat-value" id="hype-display">100</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">LIVES</div>
+                    <div class="stat-value" id="lives">3</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">LEVEL</div>
+                    <div class="stat-value" id="level">1</div>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+            <div class="info-panel">
+                <h3>CONTROLS</h3>
+                <div class="control-info">
+                    <div>↑ ↓ ← → : Move</div>
+                    <div>SPACE : Post/Fire</div>
+                    <div>ENTER : Start/Restart</div>
+                </div>
+
+                <h3>MISSION</h3>
+                <div class="mission-info">
+                    <div class="mission-item good">📱 ATTENTION</div>
+                    <div class="mission-item good">🎯 HYPE</div>
+                    <div class="mission-item good">🏛️ CONTRACT</div>
+                    <div class="mission-item bad">⚠️ REGULATOR</div>
+                    <div class="mission-item bad">📰 CRITIC</div>
+                    <div class="mission-item bad">💥 REALITY</div>
+                </div>
+
+                <div id="message-box" class="message-box">
+                    Press ENTER to start
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p><strong>COLLECT</strong> attention, hype, and government contracts to boost your score.</p>
+            <p><strong>DODGE</strong> regulators, critics, and reality checks. They drain your hype!</p>
+            <p><strong>FIRE POSTS</strong> to destroy obstacles and maintain narrative control.</p>
+            <p><strong>WARNING:</strong> If your hype reaches zero, the bubble bursts. Game over.</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
